@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#6E1B4A" />
+  <meta name="description" content="Watch sermons from Dr. Korede Olusanya and the KIC Lagos ministry — messages on faith, family, marketplace, and kingdom influence." />
+  <title>Sermons — Kingdom Influence Church Lagos</title>
+  <link rel="icon" type="image/png" href="images/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .filter-btn { padding: 8px 18px; border-radius: var(--radius-full); border: 1.5px solid var(--color-border); background: white; font-size: 13px; font-weight: 600; color: var(--color-muted); cursor: pointer; transition: all var(--transition-fast); font-family: var(--font-body); }
+    .filter-btn:hover, .filter-btn.filter-active, .filter-btn.filter-btn--active { background: var(--color-primary); border-color: var(--color-primary); color: white; }
+    .search-bar { display: flex; align-items: center; gap: 12px; background: white; border: 1.5px solid var(--color-border); border-radius: var(--radius-full); padding: 10px 18px; max-width: 100%; }
+    .search-bar svg { color: var(--color-muted); flex-shrink:0; }
+    .search-bar input { flex:1; border:none; outline:none; font-size: 14px; color: var(--color-text); background: transparent; min-width: 0; }
+    .featured-sermon { background: var(--color-primary); border-radius: var(--radius-2xl); overflow: hidden; display: grid; grid-template-columns: 1.2fr 1fr; }
+    .featured-sermon__video { aspect-ratio: 16/9; background: var(--color-primary-dark); position: relative; overflow: hidden; }
+    .featured-sermon__video video { width:100%; height:100%; object-fit:cover; }
+    .featured-sermon__content { padding: 40px; }
+    @media (max-width: 768px) { .featured-sermon { grid-template-columns: 1fr; } .featured-sermon__content { padding: 24px; } }
+  </style>
+</head>
+<body>
+
+  <nav class="nav" id="main-nav" style="background:rgba(255,255,255,0.97); backdrop-filter:blur(12px); box-shadow:0 1px 0 rgba(110,27,74,0.08);">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo"><img src="images/logo.png" alt="KIC Lagos" class="nav__logo-img" /><div><div class="nav__logo-text">Kingdom Influence Church</div><div class="nav__logo-sub">Lagos · Influence your world</div></div></a>
+      <ul class="nav__links">
+        <li><a href="about.html" class="nav__link">About</a></li>
+        <li><a href="sermons.html" class="nav__link nav__link--active">Sermons</a></li>
+        <li><a href="ministries.html" class="nav__link">Ministries</a></li>
+        <li><a href="events.html" class="nav__link">Events</a></li>
+        <li><a href="gallery.html" class="nav__link">Gallery</a></li>
+        <li><a href="contact.html" class="nav__link">Contact</a></li>
+      </ul>
+      <div class="nav__actions">
+        <a href="give.html" class="btn btn--secondary btn--sm">Give</a>
+        <a href="plan-visit.html" class="btn btn--primary btn--sm">Plan a Visit</a>
+        <button class="nav__menu-btn" id="menu-btn" aria-label="Menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="mobile-nav" id="mobile-nav">
+    <button class="mobile-nav__close" id="mobile-nav-close">✕</button>
+    <ul class="mobile-nav__links">
+      <li><a href="index.html" class="mobile-nav__link">Home</a></li>
+      <li><a href="about.html" class="mobile-nav__link">About</a></li>
+      <li><a href="sermons.html" class="mobile-nav__link">Sermons</a></li>
+      <li><a href="ministries.html" class="mobile-nav__link">Ministries</a></li>
+      <li><a href="events.html" class="mobile-nav__link">Events</a></li>
+      <li><a href="gallery.html" class="mobile-nav__link">Gallery</a></li>
+      <li><a href="plan-visit.html" class="mobile-nav__link">Plan a Visit</a></li>
+      <li><a href="give.html" class="mobile-nav__link">Give</a></li>
+      <li><a href="contact.html" class="mobile-nav__link">Contact</a></li>
+    </ul>
+  </div>
+
+  <main>
+
+    <div class="page-hero">
+      <span class="page-hero__label">The Word</span>
+      <h1 class="page-hero__title">Messages from the<br/>House of Influence</h1>
+      <p class="page-hero__subtitle">Word-rich, Spirit-led messages from Dr. Korede Olusanya and our ministry team.</p>
+    </div>
+
+    <section class="section">
+      <div class="container">
+
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px; margin-bottom:40px;" class="reveal">
+          <div class="search-bar" style="flex:1; min-width:260px;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" id="sermon-search" placeholder="Search title, topic or series..." />
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <button class="filter-btn filter-active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="faith">Faith</button>
+            <button class="filter-btn" data-filter="family">Family</button>
+            <button class="filter-btn" data-filter="influence">Influence</button>
+            <button class="filter-btn" data-filter="prayer">Prayer</button>
+          </div>
+        </div>
+
+        <!-- Featured -->
+        <div class="featured-sermon reveal" style="margin-bottom:56px;">
+          <div class="featured-sermon__video">
+            <video controls playsinline preload="metadata" poster="images/pastors/pastor-2.jpg">
+              <source src="videos/service.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="featured-sermon__content">
+            <span style="font-size:11px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:var(--color-accent-light); display:block; margin-bottom:12px;">This Week's Message</span>
+            <h2 style="color:white; font-size:clamp(22px,2.5vw,32px); margin-bottom:12px; line-height:1.2;">The Word Came Forth Powerfully</h2>
+            <p style="color:rgba(255,255,255,0.78); font-size:15px; margin-bottom:8px;">Series: Influence Your World</p>
+            <p style="color:rgba(255,255,255,0.60); font-size:13px; margin-bottom:24px;">Dr. Korede Olusanya · KIC Lagos</p>
+            <p style="color:rgba(255,255,255,0.78); font-size:15px; line-height:1.7; margin-bottom:28px;">
+              A timely word for every kingdom citizen called to bear light in their sphere. Press play and receive.
+            </p>
+          </div>
+        </div>
+
+        <div style="margin-bottom:32px;" class="reveal">
+          <h3>Recent Messages</h3>
+        </div>
+
+        <div class="grid grid-3 reveal" id="sermon-grid">
+
+          <div class="sermon-card" data-category="influence">
+            <div class="sermon-card__thumb">
+              <img src="images/gallery/gallery-3.jpg" alt="Sermon thumbnail" />
+              <div class="sermon-card__play"><div class="sermon-card__play-btn"><svg width="18" height="18" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></div></div>
+            </div>
+            <div class="sermon-card__body">
+              <div class="sermon-card__series">Influence Your World</div>
+              <div class="sermon-card__title">Light in Every Sphere</div>
+              <div class="sermon-card__speaker">Dr. Korede Olusanya</div>
+            </div>
+          </div>
+
+          <div class="sermon-card" data-category="faith">
+            <div class="sermon-card__thumb">
+              <img src="images/gallery/gallery-4.jpg" alt="Sermon thumbnail" />
+              <div class="sermon-card__play"><div class="sermon-card__play-btn"><svg width="18" height="18" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></div></div>
+            </div>
+            <div class="sermon-card__body">
+              <div class="sermon-card__series">Faith That Works</div>
+              <div class="sermon-card__title">When Faith Meets the Word</div>
+              <div class="sermon-card__speaker">Dr. Korede Olusanya</div>
+            </div>
+          </div>
+
+          <div class="sermon-card" data-category="family">
+            <div class="sermon-card__thumb">
+              <img src="images/gallery/gallery-5.jpg" alt="Sermon thumbnail" />
+              <div class="sermon-card__play"><div class="sermon-card__play-btn"><svg width="18" height="18" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></div></div>
+            </div>
+            <div class="sermon-card__body">
+              <div class="sermon-card__series">Family of Influence</div>
+              <div class="sermon-card__title">Building a Kingdom Home</div>
+              <div class="sermon-card__speaker">Pastor (Mrs.) Adedolapo Olusanya</div>
+            </div>
+          </div>
+
+          <div class="sermon-card" data-category="prayer">
+            <div class="sermon-card__thumb">
+              <img src="images/gallery/gallery-1.jpg" alt="Sermon thumbnail" />
+              <div class="sermon-card__play"><div class="sermon-card__play-btn"><svg width="18" height="18" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></div></div>
+            </div>
+            <div class="sermon-card__body">
+              <div class="sermon-card__series">The Praying Influencer</div>
+              <div class="sermon-card__title">Heaven on Earth</div>
+              <div class="sermon-card__speaker">KIC Pastoral Team</div>
+            </div>
+          </div>
+
+          <div class="sermon-card" data-category="influence">
+            <div class="sermon-card__thumb">
+              <img src="images/gallery/gallery-6.jpg" alt="Sermon thumbnail" />
+              <div class="sermon-card__play"><div class="sermon-card__play-btn"><svg width="18" height="18" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></div></div>
+            </div>
+            <div class="sermon-card__body">
+              <div class="sermon-card__series">Marketplace Ministry</div>
+              <div class="sermon-card__title">Carrying the Kingdom to Work</div>
+              <div class="sermon-card__speaker">Dr. Korede Olusanya</div>
+            </div>
+          </div>
+
+          <div class="sermon-card" data-category="faith">
+            <div class="sermon-card__thumb">
+              <img src="images/gallery/gallery-2.jpg" alt="Sermon thumbnail" />
+              <div class="sermon-card__play"><div class="sermon-card__play-btn"><svg width="18" height="18" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></div></div>
+            </div>
+            <div class="sermon-card__body">
+              <div class="sermon-card__series">Spirit &amp; Truth</div>
+              <div class="sermon-card__title">Worship as a Weapon</div>
+              <div class="sermon-card__speaker">Influence Voice</div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <section class="section section--warm" style="text-align:center;">
+      <div class="container reveal">
+        <span class="section-header__label">Stay Filled</span>
+        <h2 style="margin-bottom:16px;">Subscribe for New Messages</h2>
+        <p style="font-size:17px; color:var(--color-muted); max-width:480px; margin:0 auto 32px;">Get a fresh word delivered to your inbox each week.</p>
+        <form id="newsletter-form" style="display:flex; gap:12px; max-width:440px; margin:0 auto; flex-wrap:wrap;">
+          <input type="email" class="form-input" placeholder="Your email address" required style="flex:1; min-width:200px;" />
+          <button type="submit" class="btn btn--primary">Subscribe</button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <a href="index.html" class="footer__logo"><img src="images/logo.png" alt="KIC Lagos" class="footer__logo-img" /><span class="footer__logo-name">Kingdom Influence Church<br/><span style="font-size:12px;font-weight:500;color:var(--color-accent-light);letter-spacing:0.08em;">...influence your world</span></span></a>
+          <p class="footer__tagline">A Christ-centred family in Lagos raising kingdom influencers.</p>
+        </div>
+        <div><h4 class="footer__col-title">Explore</h4><ul class="footer__links"><li><a href="about.html" class="footer__link">About</a></li><li><a href="ministries.html" class="footer__link">Ministries</a></li><li><a href="sermons.html" class="footer__link">Sermons</a></li><li><a href="gallery.html" class="footer__link">Gallery</a></li></ul></div>
+        <div><h4 class="footer__col-title">Connect</h4><ul class="footer__links"><li><a href="plan-visit.html" class="footer__link">Plan a Visit</a></li><li><a href="give.html" class="footer__link">Give Online</a></li><li><a href="contact.html" class="footer__link">Contact</a></li></ul></div>
+        <div><h4 class="footer__col-title">Find Us</h4><ul class="footer__links"><li><span class="footer__link" style="cursor:default;color:rgba(255,255,255,0.65);">7 Seriki Close, Alapere, Ketu, Lagos</span></li></ul></div>
+      </div>
+      <div class="footer__bottom"><p>© 2026 Kingdom Influence Church, Lagos.</p></div>
+    </div>
+  </footer>
+
+  <a href="https://www.facebook.com/kiclagos/" class="whatsapp-float" target="_blank" rel="noopener" aria-label="Message"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

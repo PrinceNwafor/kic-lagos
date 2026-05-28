@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#6E1B4A" />
+  <meta name="description" content="Upcoming events at Kingdom Influence Church Lagos — services, conferences, family seminars and outreach." />
+  <title>Events — Kingdom Influence Church Lagos</title>
+  <link rel="icon" type="image/png" href="images/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .events-filter { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 40px; }
+    .filter-btn { padding: 8px 18px; border: 1.5px solid var(--color-border); background: white; border-radius: var(--radius-full); font-size: 13px; font-weight: 600; cursor: pointer; transition: all var(--transition-fast); font-family: var(--font-body); color: var(--color-text-soft); }
+    .filter-btn--active, .filter-btn:hover, .filter-btn.filter-active { background: var(--color-primary); border-color: var(--color-primary); color: white; }
+    .event-full { background: white; border-radius: var(--radius-xl); border: 1px solid var(--color-border-light); box-shadow: var(--shadow-sm); overflow: hidden; display: grid; grid-template-columns: 110px 1fr auto; align-items: center; transition: box-shadow var(--transition-base); }
+    .event-full:hover { box-shadow: var(--shadow-md); }
+    .event-full__date { background: var(--color-primary); padding: 24px 16px; text-align: center; align-self: stretch; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .event-full__day { font-family: var(--font-heading); font-size: 38px; font-weight: 800; color: white; line-height: 1; }
+    .event-full__month { font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-accent-light); margin-top: 4px; }
+    .event-full__body { padding: 22px 24px; min-width: 0; }
+    .event-full__title { font-family: var(--font-heading); font-size: 19px; font-weight: 700; color: var(--color-primary); margin-bottom: 6px; }
+    .event-full__desc { font-size: 14px; color: var(--color-text-soft); line-height: 1.7; margin-bottom: 10px; }
+    .event-full__meta { display: flex; gap: 14px; flex-wrap: wrap; font-size: 13px; color: var(--color-muted); }
+    .event-full__actions { padding: 22px 24px; display: flex; flex-direction: column; gap: 8px; flex-shrink: 0; }
+    .recurring-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .recurring-card { background: white; border-radius: var(--radius-lg); padding: 22px; border: 1px solid var(--color-border-light); box-shadow: var(--shadow-sm); }
+    .recurring-card__icon { font-size: 30px; margin-bottom: 8px; }
+    .recurring-card__title { font-weight: 700; color: var(--color-primary); margin-bottom: 4px; }
+    .recurring-card__time { font-size: 13px; color: var(--color-muted); }
+    @media (max-width: 768px) {
+      .event-full { grid-template-columns: 90px 1fr; }
+      .event-full__actions { grid-column: 1/-1; padding-top: 0; padding-left: 24px; flex-direction: row; flex-wrap: wrap; }
+      .recurring-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 480px) {
+      .event-full { grid-template-columns: 1fr; }
+      .event-full__date { padding: 14px; flex-direction: row; gap: 8px; }
+      .event-full__day { font-size: 26px; }
+      .event-full__actions { padding-left: 24px; }
+      .recurring-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="nav" id="main-nav" style="background:transparent; position:fixed;" data-transparent="true">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo"><img src="images/logo.png" alt="KIC Lagos" class="nav__logo-img" /><div><div class="nav__logo-text">Kingdom Influence Church</div><div class="nav__logo-sub">Lagos · Influence your world</div></div></a>
+      <ul class="nav__links">
+        <li><a href="about.html" class="nav__link">About</a></li>
+        <li><a href="sermons.html" class="nav__link">Sermons</a></li>
+        <li><a href="ministries.html" class="nav__link">Ministries</a></li>
+        <li><a href="events.html" class="nav__link nav__link--active">Events</a></li>
+        <li><a href="gallery.html" class="nav__link">Gallery</a></li>
+        <li><a href="contact.html" class="nav__link">Contact</a></li>
+      </ul>
+      <div class="nav__actions">
+        <a href="give.html" class="btn btn--secondary btn--sm">Give</a>
+        <a href="plan-visit.html" class="btn btn--primary btn--sm">Plan a Visit</a>
+        <button class="nav__menu-btn" id="menu-btn" aria-label="Menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="mobile-nav" id="mobile-nav">
+    <button class="mobile-nav__close" id="mobile-nav-close">✕</button>
+    <ul class="mobile-nav__links">
+      <li><a href="index.html" class="mobile-nav__link">Home</a></li>
+      <li><a href="about.html" class="mobile-nav__link">About</a></li>
+      <li><a href="ministries.html" class="mobile-nav__link">Ministries</a></li>
+      <li><a href="events.html" class="mobile-nav__link">Events</a></li>
+      <li><a href="sermons.html" class="mobile-nav__link">Sermons</a></li>
+      <li><a href="gallery.html" class="mobile-nav__link">Gallery</a></li>
+      <li><a href="plan-visit.html" class="mobile-nav__link">Plan a Visit</a></li>
+      <li><a href="give.html" class="mobile-nav__link">Give</a></li>
+      <li><a href="contact.html" class="mobile-nav__link">Contact</a></li>
+    </ul>
+  </div>
+
+  <main>
+
+    <div class="page-hero">
+      <span class="page-hero__label">Mark Your Calendar</span>
+      <h1 class="page-hero__title">Upcoming at KIC</h1>
+      <p class="page-hero__subtitle">There is always something happening in the house — Sunday services, conferences, youth nights, family seminars and outreach.</p>
+    </div>
+
+    <section class="section">
+      <div class="container">
+
+        <div class="events-filter reveal" data-filter-group>
+          <button class="filter-btn filter-btn--active filter-active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="service">Services</button>
+          <button class="filter-btn" data-filter="conference">Conferences</button>
+          <button class="filter-btn" data-filter="youth">Youth</button>
+          <button class="filter-btn" data-filter="family">Family</button>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:16px;">
+
+          <div class="event-full reveal" data-category="service">
+            <div class="event-full__date"><div class="event-full__day">01</div><div class="event-full__month">Jun</div></div>
+            <div class="event-full__body">
+              <div class="event-full__title">Communion Sunday</div>
+              <p class="event-full__desc">A sacred Sunday to remember the finished work of Christ at the table of the Lord. Special worship and the breaking of bread.</p>
+              <div class="event-full__meta"><span>🕗 8:00am &amp; 10:00am</span><span>📍 KIC Auditorium</span></div>
+            </div>
+            <div class="event-full__actions"><a href="plan-visit.html" class="btn btn--primary btn--sm">Join Us</a></div>
+          </div>
+
+          <div class="event-full reveal" data-category="conference">
+            <div class="event-full__date"><div class="event-full__day">08</div><div class="event-full__month">Jun</div></div>
+            <div class="event-full__body">
+              <div class="event-full__title">Influencers' Conference 2026</div>
+              <p class="event-full__desc">A power-packed gathering for kingdom citizens called to influence business, government, family and culture. Worship, Word, and impartation.</p>
+              <div class="event-full__meta"><span>🕘 9:00am – 3:00pm</span><span>📍 KIC Auditorium</span><span>🎟 Free</span></div>
+            </div>
+            <div class="event-full__actions"><a href="contact.html" class="btn btn--primary btn--sm">Register</a></div>
+          </div>
+
+          <div class="event-full reveal" data-category="family">
+            <div class="event-full__date"><div class="event-full__day">14</div><div class="event-full__month">Jun</div></div>
+            <div class="event-full__body">
+              <div class="event-full__title">Family of Influence — Marriage Seminar</div>
+              <p class="event-full__desc">A morning for couples — practical tools, honest conversation, and a renewed sense of partnership. Childcare available.</p>
+              <div class="event-full__meta"><span>🕙 10:00am – 1:00pm</span><span>📍 Fellowship Hall</span></div>
+            </div>
+            <div class="event-full__actions"><a href="contact.html" class="btn btn--primary btn--sm">Register</a></div>
+          </div>
+
+          <div class="event-full reveal" data-category="youth">
+            <div class="event-full__date"><div class="event-full__day">20</div><div class="event-full__month">Jun</div></div>
+            <div class="event-full__body">
+              <div class="event-full__title">Influence Youth — Friday Night</div>
+              <p class="event-full__desc">For teens and young adults — fire-filled worship, real conversations, and a Word for your generation.</p>
+              <div class="event-full__meta"><span>🕔 5:30pm – 8:00pm</span><span>📍 Youth Hall</span><span>👥 Ages 13–28</span></div>
+            </div>
+            <div class="event-full__actions"><a href="contact.html" class="btn btn--primary btn--sm">Register</a></div>
+          </div>
+
+          <div class="event-full reveal" data-category="service">
+            <div class="event-full__date"><div class="event-full__day">29</div><div class="event-full__month">Jun</div></div>
+            <div class="event-full__body">
+              <div class="event-full__title">Thanksgiving Sunday</div>
+              <p class="event-full__desc">An entire Sunday set aside to celebrate the goodness of God. Stories, songs and offerings of thanks.</p>
+              <div class="event-full__meta"><span>🕗 8:00am &amp; 10:00am</span><span>📍 KIC Auditorium</span></div>
+            </div>
+            <div class="event-full__actions"><a href="plan-visit.html" class="btn btn--primary btn--sm">Join Us</a></div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--warm">
+      <div class="container">
+        <div class="section-header section-header--center reveal">
+          <span class="section-header__label">Every Week</span>
+          <h2>Regular Gatherings</h2>
+          <p class="section-header__desc">The rhythms that anchor our community.</p>
+        </div>
+        <div class="recurring-grid reveal">
+          <div class="recurring-card"><div class="recurring-card__icon">⛪</div><div class="recurring-card__title">Sunday Service</div><div class="recurring-card__time">8:00am &amp; 10:00am · KIC Auditorium</div></div>
+          <div class="recurring-card"><div class="recurring-card__icon">📖</div><div class="recurring-card__title">Word &amp; Prayer (Wed)</div><div class="recurring-card__time">6:00pm · Main Hall</div></div>
+          <div class="recurring-card"><div class="recurring-card__icon">🔥</div><div class="recurring-card__title">Influence Youth (Fri)</div><div class="recurring-card__time">5:30pm · Youth Hall</div></div>
+          <div class="recurring-card"><div class="recurring-card__icon">🙏</div><div class="recurring-card__title">Prayer Watch</div><div class="recurring-card__time">Tuesdays, 6:00am · Prayer Room</div></div>
+          <div class="recurring-card"><div class="recurring-card__icon">🎶</div><div class="recurring-card__title">Influence Voice Rehearsal</div><div class="recurring-card__time">Saturdays, 4:00pm · Sanctuary</div></div>
+          <div class="recurring-card"><div class="recurring-card__icon">🏠</div><div class="recurring-card__title">Home Cells</div><div class="recurring-card__time">Various days · Across the city</div></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <a href="index.html" class="footer__logo"><img src="images/logo.png" alt="KIC Lagos" class="footer__logo-img" /><span class="footer__logo-name">Kingdom Influence Church<br/><span style="font-size:12px;font-weight:500;color:var(--color-accent-light);letter-spacing:0.08em;">...influence your world</span></span></a>
+          <p class="footer__tagline">A Christ-centred family in Lagos raising kingdom influencers.</p>
+        </div>
+        <div><h4 class="footer__col-title">Explore</h4><ul class="footer__links"><li><a href="about.html" class="footer__link">About</a></li><li><a href="ministries.html" class="footer__link">Ministries</a></li><li><a href="sermons.html" class="footer__link">Sermons</a></li><li><a href="gallery.html" class="footer__link">Gallery</a></li></ul></div>
+        <div><h4 class="footer__col-title">Connect</h4><ul class="footer__links"><li><a href="plan-visit.html" class="footer__link">Plan a Visit</a></li><li><a href="give.html" class="footer__link">Give Online</a></li><li><a href="contact.html" class="footer__link">Contact</a></li></ul></div>
+        <div><h4 class="footer__col-title">Find Us</h4><ul class="footer__links"><li><span class="footer__link" style="cursor:default;color:rgba(255,255,255,0.65);">7 Seriki Close, Alapere, Ketu, Lagos</span></li></ul></div>
+      </div>
+      <div class="footer__bottom"><p>© 2026 Kingdom Influence Church, Lagos.</p></div>
+    </div>
+  </footer>
+
+  <a href="https://www.facebook.com/kiclagos/" class="whatsapp-float" target="_blank" rel="noopener" aria-label="Message"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
